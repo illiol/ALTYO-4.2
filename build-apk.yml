@@ -8,9 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./frontend
 
     steps:
       - name: Checkout code
@@ -34,11 +31,13 @@ jobs:
           VITE_STRAVA_CLIENT_ID: ${{ secrets.VITE_STRAVA_CLIENT_ID }}
           VITE_POLAR_CLIENT_ID: ${{ secrets.VITE_POLAR_CLIENT_ID }}
         run: |
+          cd frontend
           npm install
           npm run build
 
       - name: Initialize & Sync Capacitor Android
         run: |
+          cd frontend
           npm install @capacitor/android
           if [ ! -d "android" ]; then
             npx cap add android
@@ -47,7 +46,7 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          cd android
+          cd frontend/android
           chmod +x gradlew
           ./gradlew assembleDebug
 
