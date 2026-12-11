@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./ALTYO-v4.2-Complete
+        working-directory: ./frontend
 
     steps:
       - name: Checkout code
@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: ALTYO-v4.2-Complete/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Setup Java JDK 17
         uses: actions/setup-java@v4
@@ -56,4 +56,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ALTYO-v4.2-debug-apk
-          path: ALTYO-v4.2-Complete/android/app/build/outputs/apk/debug/app-debug.apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
